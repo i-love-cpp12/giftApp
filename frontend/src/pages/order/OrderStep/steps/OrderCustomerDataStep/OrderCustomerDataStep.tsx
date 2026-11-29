@@ -30,7 +30,7 @@ export default function OrderCustomerDataStep({
         setPlan(value as Plan);
         setData(prev => ({...prev, plan: value as Plan} as OrderCustomerDataFormType));
     };
-    const [errorList, setErrorList] = useState<FormErrorList>({});
+    const [errorList, setErrorList] = useState<FormErrorList<OrderCustomerDataFormType>>({});
 
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -76,7 +76,7 @@ export default function OrderCustomerDataStep({
 
         const errMsg = errorListUpdated[key];
 
-        setErrorList(prev => ({...prev, ...{[key]: errMsg}} as FormErrorList));
+        setErrorList(prev => ({...prev, ...{[key]: errMsg}} as FormErrorList<OrderCustomerDataFormType>));
     };
 
     return (

@@ -1,3 +1,3 @@
 export type FormError = string;
-export type FormErrorList = Record<string, FormError>;
-export type FormValidator<T> = (data: T) => FormErrorList;
+export type FormErrorList<T> = Partial<Record<keyof T, FormError>>;
+export type FormValidator<T> = (data: T) => FormErrorList<T>;

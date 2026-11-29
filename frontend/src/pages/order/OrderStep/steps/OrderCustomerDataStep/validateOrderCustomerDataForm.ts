@@ -4,7 +4,7 @@ import type { OrderCustomerDataFormType } from "./orderCustomerDataFormType";
 
 
 const validateOrderCustomerDataForm: FormValidator<OrderCustomerDataFormType> = (data: OrderCustomerDataFormType) => {
-    const errorList: FormErrorList = {};
+    const errorList: FormErrorList<OrderCustomerDataFormType> = {};
 
     const nameRegex = /^[a-ząćęłńóśźż]+ [a-ząćęłńóśźż]+(?:-[a-ząćęłńóśźż]+)*$/i;
 

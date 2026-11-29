@@ -38,8 +38,8 @@ export default function OrderCustomerDataStep({
         const rawFormData = new FormData(e.target);
 
         const data = {
-            customerEmail: rawFormData.get("customer-email")?.toString()?.trim() ?? "",
-            customerName: rawFormData.get("customer-name")?.toString()?.trim() ?? "",
+            customerEmail: rawFormData.get("customer-email")?.toString() ?? "",
+            customerName: rawFormData.get("customer-name")?.toString() ?? "",
             plan: plan,
         } as OrderCustomerDataFormType;
 
@@ -66,17 +66,18 @@ export default function OrderCustomerDataStep({
         } as OrderCustomerDataFormType;
 
         const errorListUpdated = validateOrderCustomerDataForm(data);
+        const fieldError = errorListUpdated[key];
 
-        if(!errorListUpdated[key])
-        {
-            delete errorList[key];
-            setErrorList({...errorList});
-            return;
-        }
 
-        const errMsg = errorListUpdated[key];
+        setErrorList(prev => {
+            const updated = {...prev};
 
-        setErrorList(prev => ({...prev, ...{[key]: errMsg}} as FormErrorList<OrderCustomerDataFormType>));
+            if(!fieldError)
+                delete updated[key];
+            else
+                updated[key] = fieldError;
+            return updated;
+        });
     };
 
     return (

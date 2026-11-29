@@ -57,6 +57,28 @@ export default function OrderCustomerDataStep({
         nextStep();
     };
 
+    const validateSingleField = (key: keyof OrderCustomerDataFormType, value: string) => {
+        const data = {
+            customerName: "",
+            customerEmail: "",
+            plan: plan,
+            [key]: value
+        } as OrderCustomerDataFormType;
+
+        const errorListUpdated = validateOrderCustomerDataForm(data);
+
+        if(!errorListUpdated[key])
+        {
+            delete errorList[key];
+            setErrorList({...errorList});
+            return;
+        }
+
+        const errMsg = errorListUpdated[key];
+
+        setErrorList(prev => ({...prev, ...{[key]: errMsg}} as FormErrorList));
+    };
+
     return (
         <OrderStep
             title="Zacznijmy od Ciebie"
@@ -71,14 +93,14 @@ export default function OrderCustomerDataStep({
                 <FadeIn>
                     <div className="default-width">
                         <InputField label="Imie i nazwisko" inputId="name" required={true} errorMessage={errorList.customerName ?? ""}>
-                            <input id="name" name="customer-name" type="text" placeholder="Jan Kowalski" defaultValue={data.customerName}/>
+                            <input id="name" name="customer-name" type="text" placeholder="Jan Kowalski" defaultValue={data.customerName} onChange={(e) => {validateSingleField("customerName", e.target.value)}}/>
                         </InputField>
                     </div>
                 </FadeIn>
                 <FadeIn>
                     <div className="default-width">
                         <InputField label="Adres e-mail" inputId="email" required={true} errorMessage={errorList.customerEmail ?? ""}>
-                            <input id="email" name="customer-email" type="email" placeholder="jan@email.com" defaultValue={data.customerEmail}/>
+                            <input id="email" name="customer-email" type="email" placeholder="jan@email.com" defaultValue={data.customerEmail} onChange={(e) => {validateSingleField("customerEmail", e.target.value)}}/>
                         </InputField>
                     </div>
                 </FadeIn>

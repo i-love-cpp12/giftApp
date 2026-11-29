@@ -2,6 +2,7 @@ import { isValidEmail } from "../../../../../types/email";
 import type { FormErrorList, FormValidator } from "../../../../../types/formData";
 import type { OrderCustomerDataFormType } from "./orderCustomerDataFormType";
 
+
 const validateOrderCustomerDataForm: FormValidator<OrderCustomerDataFormType> = (data: OrderCustomerDataFormType) => {
     const errorList: FormErrorList = {};
 

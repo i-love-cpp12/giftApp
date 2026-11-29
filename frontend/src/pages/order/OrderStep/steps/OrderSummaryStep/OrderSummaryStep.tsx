@@ -10,11 +10,30 @@ import getPricePlanDetails from "../../../../../config/pricePlanDetails";
 import usePricePlan from "../../../../../hooks/usePricePlan";
 
 import "./orderSummaryStep.css";
+import type { Sex } from "../../../../../types/sex";
+
+interface OrderSummaryStepProps extends OrderStepProps
+{
+    customerName: string,
+    customerEmail: Email,
+    occasion: string,
+    targetPersonAge: number,
+    targetPersonSex: Sex,
+    realtion: string,
+    budget: Budget,
+}
 
 export default function OrderSummaryStep({
     prevStep,
     nextStep,
-}: OrderStepProps)
+    customerName,
+    customerEmail,
+    occasion,
+    targetPersonAge,
+    targetPersonSex,
+    realtion,
+    budget,
+}: OrderSummaryStepProps)
 {
     const [plan] = usePricePlan();
 
@@ -26,24 +45,25 @@ export default function OrderSummaryStep({
             nextStep={nextStep}
             stepPhase="end"
             className="order-summary-step"
+            formId="order-summary-data-form"
         >
             <FadeIn>
-                <div className="default-width">
+                <form className="default-width" id="order-summary-data-form" noValidate={true}>
                     <InputField label="Dodatkowe wskazówki" inputId="additional-info" required={false}>
                         <textarea id="additional-info" placeholder="np. ma alergię na kurz, daje tej osobie co roku..., chcę osobę zaskoczyć..."></textarea>
                     </InputField>
-                </div>
+                </form>
             </FadeIn>
             <FadeIn>
                 <div className="default-width">
                     <OrderSummary
-                        customerName="Oliwier"
-                        customerEmail={"oliwiermoskala2@gmail.com" as Email}
-                        occasion="Urodziny"
-                        targetPersonAge={16}
-                        targetPersonSex="men"
-                        realtion="brat"
-                        budget={{from: 100, to: 500} as Budget}
+                        customerName={customerName}
+                        customerEmail={customerEmail}
+                        occasion={occasion}
+                        targetPersonAge={targetPersonAge}
+                        targetPersonSex={targetPersonSex} 
+                        realtion={realtion}
+                        budget={budget}
                         pricePlan={plan} />
                 </div>
             </FadeIn>

@@ -8,6 +8,7 @@ import "./orderTargetPersonPersonoalityStep.css";
 export default function OrderTargetPersonPersonoalityStep({
     prevStep,
     nextStep,
+    setData,
 }: OrderStepProps)
 {
 
@@ -19,8 +20,9 @@ export default function OrderTargetPersonPersonoalityStep({
             nextStep={nextStep}
             stepPhase="normal"
             className="order-target-preson-personality-step"
+            formId="order-target-preson-personality-data-form"
         >
-            <form>
+            <form id="order-target-preson-personality-data-form" noValidate={true}>
                 <FadeIn>
                     <div className="default-width">
                         <InputField label="Zainteresowania i passje" inputId="target-person-passion" required={true}>

@@ -11,6 +11,7 @@ import type { Sex } from "../../../../../types/sex";
 export default function OrderTargetPersonDataStep({
     prevStep,
     nextStep,
+    setData,
 }: OrderStepProps)
 {
 
@@ -22,8 +23,9 @@ export default function OrderTargetPersonDataStep({
             nextStep={nextStep}
             stepPhase="normal"
             className="order-target-preson-data-step"
+            formId="order-target-preson-data-form"
         >
-            <form>
+            <form id="order-target-preson-data-form" noValidate={true}>
                 <div className="age-and-sex">
                     <FadeIn>
                         <div className="default-width">

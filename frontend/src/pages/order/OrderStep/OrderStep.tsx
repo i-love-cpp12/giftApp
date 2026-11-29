@@ -17,6 +17,7 @@ interface OrderStepProps
     nextStep: ChangeStepFn,
     stepPhase: OrderStepPhase,
     className?: string,
+    formId?: string,
     children: ReactNode,
 }
 
@@ -27,6 +28,7 @@ export default function OrderStep({
     nextStep,
     stepPhase = "normal",
     className = "",
+    formId = "",
     children,
 }: OrderStepProps)
 {
@@ -57,7 +59,12 @@ export default function OrderStep({
                 
                 <FadeIn>
                     <div className="next">
-                        <Button variant="primary" onClick={nextStep}>
+                        <Button
+                            variant="primary"
+                            type={formId ? "submit":"button"}
+                            form={formId || null}
+                            onClick={formId ? null : nextStep}
+                        >
                             {stepPhase != "end" ?
                                 (
                                     <>

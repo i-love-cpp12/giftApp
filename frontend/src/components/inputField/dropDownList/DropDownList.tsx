@@ -18,6 +18,7 @@ interface DropDownListProps
     errorMessage ?: string,
     label ?: string,
     inputId ?: string
+    name ?: string
     className ?: string
 }
 
@@ -29,6 +30,7 @@ export default function DropDownList({
     errorMessage = "",
     label = "",
     inputId = "",
+    name = "",
     className = "",
 }: DropDownListProps)
 {
@@ -46,7 +48,7 @@ export default function DropDownList({
             className={`${className}`}
             errorMessage={errorMessage}>
             <div className={`drop-down-list ${extended ? "extended":"folded"}`}>
-                <button id={inputId} type="button" className="header input-custom" onClick={() => setExtended(prev => !prev)} tabIndex={0}>
+                <button id={inputId} type="button" className="header input-custom" onClick={() => setExtended(prev => !prev)} tabIndex={0} value={selectedOption?.value ?? ""} name={name ?? ""}>
                     {selectedOption?.label || defaultOption}
                     <DropDownArrowIcon />
                 </button>

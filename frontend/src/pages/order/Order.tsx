@@ -21,6 +21,11 @@ export default function Order()
         customerEmail: "",
         customerName: "",
         plan: plan,
+        targetPersonAge: "",
+        targetPersonSex: "",
+        occasion: "",
+        relation: "",
+        budget: ""
     });
 
     if(plan === "custom")

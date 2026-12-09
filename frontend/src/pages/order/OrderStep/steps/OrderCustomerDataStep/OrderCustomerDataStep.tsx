@@ -10,6 +10,7 @@ import type { OrderDataFormType } from "../../../orderDataFormType";
 import type { OrderCustomerDataFormType } from "./orderCustomerDataFormType";
 import { useState } from "react";
 import type { FormErrorList } from "../../../../../types/formData";
+import createValidateSingleFieldFunction from "../../../../../utils/validateSingleFiled";
 
 type statePlanSetter = React.Dispatch<React.SetStateAction<Plan>>;
 interface OrderCustomerDataStepProps extends OrderStepProps
@@ -28,7 +29,7 @@ export default function OrderCustomerDataStep({
 {
     const changePlan = (value: string) => {
         setPlan(value as Plan);
-        setData(prev => ({...prev, plan: value as Plan} as OrderCustomerDataFormType));
+        setData(prev => ({...prev, plan: value as Plan} as OrderDataFormType));
     };
     const [errorList, setErrorList] = useState<FormErrorList<OrderCustomerDataFormType>>({});
 
@@ -57,28 +58,15 @@ export default function OrderCustomerDataStep({
         nextStep();
     };
 
-    const validateSingleField = (key: keyof OrderCustomerDataFormType, value: string) => {
-        const data = {
+    const validateSingleField = createValidateSingleFieldFunction<OrderCustomerDataFormType>(
+        {
             customerName: "",
             customerEmail: "",
             plan: plan,
-            [key]: value
-        } as OrderCustomerDataFormType;
-
-        const errorListUpdated = validateOrderCustomerDataForm(data);
-        const fieldError = errorListUpdated[key];
-
-
-        setErrorList(prev => {
-            const updated = {...prev};
-
-            if(!fieldError)
-                delete updated[key];
-            else
-                updated[key] = fieldError;
-            return updated;
-        });
-    };
+        } as OrderCustomerDataFormType,
+        validateOrderCustomerDataForm,
+        setErrorList
+    );
 
     return (
         <OrderStep

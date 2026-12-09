@@ -11,8 +11,8 @@ export type Option = {
 
 interface DropDownListProps
 {
-    onChange: (value: string) => void,
     options: Option[],
+    onChange ?: (value: string) => void,
     defaultOption ?: string,
     required ?: boolean,
     errorMessage ?: string,
@@ -23,8 +23,8 @@ interface DropDownListProps
 }
 
 export default function DropDownList({
-    onChange,
     options,
+    onChange = () => {},
     defaultOption = "Wybierz...",
     required = false,
     errorMessage = "",
@@ -34,7 +34,7 @@ export default function DropDownList({
     className = "",
 }: DropDownListProps)
 {
-    const defaultOptionIndex = options.findIndex(option => option.label === defaultOption);
+    const defaultOptionIndex = options.findIndex(option => option.value === defaultOption);
     const [selectedOption, setSelectedOption] = useState<Option | null>(
         defaultOptionIndex !== -1 ? options[defaultOptionIndex] : null
     );
@@ -47,8 +47,20 @@ export default function DropDownList({
             required={required}
             className={`${className}`}
             errorMessage={errorMessage}>
-            <div className={`drop-down-list ${extended ? "extended":"folded"}`}>
-                <button id={inputId} type="button" className="header input-custom" onClick={() => setExtended(prev => !prev)} tabIndex={0} value={selectedOption?.value ?? ""} name={name ?? ""}>
+            <div className={`drop-down-list ${extended ? "extended":"folded"} ${!selectedOption ? "not-selected" : ""}`}>
+                <input
+                    type="hidden"
+                    name={name}
+                    value={selectedOption?.value ?? ""}
+                />
+
+                <button
+                    id={inputId}
+                    type="button"
+                    className="header input-custom"
+                    onClick={() => setExtended(prev => !prev)}
+                    tabIndex={0}
+                >
                     {selectedOption?.label || defaultOption}
                     <DropDownArrowIcon />
                 </button>

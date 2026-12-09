@@ -7,6 +7,10 @@
 {
     z-index: 80;
 }
+.drop-down-list.not-selected button.header
+{
+    color: var(--font-secondary-color);
+}
 
 .drop-down-list .header
 {
@@ -45,6 +49,11 @@
     z-index: 120;
 }
 
+.input.error .drop-down-list .options
+{
+    outline: none !important;
+}
+
 .drop-down-list .options button.drop-down-list-item
 {
     border: none;
@@ -57,6 +66,11 @@
     text-align: start;
     font-size: 1em;
 }
+.input.error .drop-down-list .options button.drop-down-list-item
+{
+    border-color: var(--error-color);
+}
+
 .drop-down-list .options button.drop-down-list-item:first-child
 {
     border-top: 1px solid rgba(0, 0, 0, 0.064);

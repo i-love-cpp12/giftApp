@@ -3,17 +3,67 @@ import type { OrderStepProps } from "../stepTypes";
 import DropDownList from "../../../../../components/inputField/dropDownList/DropDownList";
 import FadeIn from "../../../../../components/fadeIn/FadeIn";
 
-import "./orderTargetPersonDataStep.css";
 import InputField from "../../../../../components/inputField/InputField";
 import type { Sex } from "../../../../../types/sex";
+import type { OrderTargetPersonDataFormType } from "./orderTargetPersonDataFormType";
+import type { FormErrorList } from "../../../../../types/formData";
+import { useState } from "react";
+import validateOrderTargetPersonDataForm from "./validateOrderTargetPersonDataForm";
+import type { OrderDataFormType } from "../../../orderDataFormType";
 
+import "./orderTargetPersonDataStep.css";
+import createValidateSingleFieldFunction from "../../../../../utils/validateSingleFiled";
 
 export default function OrderTargetPersonDataStep({
     prevStep,
     nextStep,
+    data,
     setData,
 }: OrderStepProps)
 {
+    const [errorList, setErrorList] = useState<FormErrorList<OrderTargetPersonDataFormType>>({});
+
+    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        const rawFormData = new FormData(e.target);
+        console.log(rawFormData.get("budget")?.toString());
+
+
+        const data = {
+            targetPersonAge: rawFormData.get("target-person-age")?.toString() ?? "",
+            targetPersonSex: rawFormData.get("target-person-sex")?.toString() ?? "",
+            occasion: rawFormData.get("occasion")?.toString() ?? "",
+            relation: rawFormData.get("relation")?.toString() ?? "",
+            budget: rawFormData.get("budget")?.toString() ?? "",
+        } as OrderTargetPersonDataFormType;
+
+        const errorListUpdated = validateOrderTargetPersonDataForm(data);
+
+        console.log("from data: ", data);
+        console.log("error list: ", errorListUpdated);
+
+        setErrorList(errorListUpdated);
+        
+        if(Object.keys(errorListUpdated).length > 0)
+            return;
+
+        setData(prev => ({...prev, ...data} as OrderDataFormType));
+
+        nextStep();
+    };
+
+    const validateSingleField = createValidateSingleFieldFunction<OrderTargetPersonDataFormType>(
+        {
+            targetPersonAge: "",
+            targetPersonSex: "",
+            occasion: "",
+            relation: "",
+            budget: "",
+        } as OrderTargetPersonDataFormType,
+        validateOrderTargetPersonDataForm,
+        setErrorList
+    );
 
     return (
         <OrderStep
@@ -25,26 +75,42 @@ export default function OrderTargetPersonDataStep({
             className="order-target-preson-data-step"
             formId="order-target-preson-data-form"
         >
-            <form id="order-target-preson-data-form" noValidate={true}>
+            <form id="order-target-preson-data-form" noValidate={true} onSubmit={handleSubmit}>
                 <div className="age-and-sex">
                     <FadeIn>
                         <div className="default-width">
-                            <InputField label="Wiek osoby" inputId="target-person-age" required={true}>
-                                <input id="target-person-age" type="text" inputMode="numeric" placeholder="np. 16" maxLength={3}/>
+                            <InputField
+                                label="Wiek osoby"
+                                inputId="target-person-age"
+                                required={true}
+                                errorMessage={errorList["targetPersonAge"] ?? ""}
+                            >
+                                <input
+                                    id="target-person-age"
+                                    name="target-person-age"
+                                    type="text"
+                                    inputMode="numeric"
+                                    placeholder="np. 16"
+                                    maxLength={3}
+                                    defaultValue={data.targetPersonAge}
+                                    onChange={(e) => {validateSingleField("targetPersonAge", e.target.value)}}
+                                />
                             </InputField>
                         </div>
                     </FadeIn>
                     <FadeIn>
                         <div className="default-width z-index-high">
                             <DropDownList
-                                onChange={() => {}}
                                 options={[
                                     {label: "Męższczyzna", value: ("men" as Sex)},
                                     {label: "Kobieta", value: ("women" as Sex)}
                                 ]}
                                 label="Płeć"
-                                inputId="sex"
+                                inputId="target-person-sex"
+                                name="target-person-sex"
                                 required={true}
+                                defaultOption={data.targetPersonSex || "Wybierz płeć..."}
+                                errorMessage={errorList["targetPersonSex"] ?? ""}
                             />
                         </div>
                     </FadeIn>
@@ -75,14 +141,29 @@ export default function OrderTargetPersonDataStep({
                             ]}
                             label="Okazja"
                             inputId="occasion"
+                            name="occasion"
                             required={true}
+                            defaultOption={data.occasion || "Wybierz okazje..."}
+                            errorMessage={errorList["occasion"] ?? ""}
                         />
                     </div>
                 </FadeIn>
                 <FadeIn>
                     <div className="default-width">
-                        <InputField label="Relacja" inputId="relation" required={true}>
-                            <input id="relation" type="text" placeholder="np. przyjaciel, rodzic, kolega z pracy..."/>
+                        <InputField
+                            label="Relacja"
+                            inputId="relation"
+                            required={true}
+                            errorMessage={errorList["relation"] ?? ""}
+                        >
+                            <input
+                                id="relation"
+                                name="relation"
+                                type="text"
+                                placeholder="np. przyjaciel, rodzic, kolega z pracy..."
+                                defaultValue={data.relation}
+                                onChange={(e) => {validateSingleField("relation", e.target.value)}}
+                            />
                         </InputField>
                     </div>
                 </FadeIn>
@@ -104,7 +185,10 @@ export default function OrderTargetPersonDataStep({
                             ]}
                             label="Budżet na prezent"
                             inputId="budget"
+                            name="budget"
                             required={true}
+                            defaultOption={data.budget || "Wybierz budżet"}
+                            errorMessage={errorList["budget"] ?? ""}
                         />
                     </div>
                 </FadeIn>

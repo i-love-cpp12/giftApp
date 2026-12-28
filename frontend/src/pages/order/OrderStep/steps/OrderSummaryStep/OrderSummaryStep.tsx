@@ -3,7 +3,6 @@ import type { OrderStepProps } from "../stepTypes";
 import FadeIn from "../../../../../components/fadeIn/FadeIn";
 import InputField from "../../../../../components/inputField/InputField";
 import OrderSummary from "../../../../../components/orderSummary/OrderSummary";
-import type { Email } from "../../../../../types/email";
 import type { Budget } from "../../../../../types/budget";
 import SparklesIcon from "../../../../../assets/icons/sparkles.svg?react";
 import getPricePlanDetails from "../../../../../config/pricePlanDetails";
@@ -17,6 +16,8 @@ import { useState } from "react";
 import type { OrderDataFormType } from "../../../orderDataFormType";
 import createValidateSingleFieldFunction from "../../../../../utils/validateSingleFiled";
 import validateOrderSummaryDataForm from "./validateOrderSummaryDataForm";
+import type { Email } from "../../../../../types/email";
+import type { Occasion } from "../../../../../types/occasion";
 
 export default function OrderSummaryStep({
     prevStep,
@@ -92,8 +93,8 @@ export default function OrderSummaryStep({
                 <div className="default-width">
                     <OrderSummary
                         customerName={data.customerName}
-                        customerEmail={data.customerEmail}
-                        occasion={data.occasion}
+                        customerEmail={data.customerEmail as Email}
+                        occasion={data.occasion as Occasion}
                         targetPersonAge={Number(data.targetPersonAge)}
                         targetPersonSex={data.targetPersonSex as Sex} 
                         realtion={data.relation}

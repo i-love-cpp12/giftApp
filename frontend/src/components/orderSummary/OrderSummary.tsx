@@ -1,6 +1,7 @@
 import getPricePlanDetails from "../../config/pricePlanDetails"
 import { budgetToHumanString, type Budget } from "../../types/budget"
 import type { Email } from "../../types/email"
+import { occasionToHumanString, type Occasion } from "../../types/occasion"
 import type { Plan } from "../../types/pricePlan"
 import { sexToHumanString, type Sex } from "../../types/sex"
 import { capilalizeFirstLetter } from "../../utils/stringUtils"
@@ -10,7 +11,7 @@ interface OrderSummaryProps
 {
     customerName: string,
     customerEmail: Email,
-    occasion: string,
+    occasion: Occasion,
     targetPersonAge: number,
     targetPersonSex: Sex,
     realtion: string,
@@ -47,7 +48,7 @@ export default function OrderSummary({
                     Okazja:
                 </div>
                 <div className="item-value">
-                    {capilalizeFirstLetter(occasion.toLowerCase())}
+                    {occasionToHumanString(occasion)}
                 </div>
 
                 <div className="item-name">

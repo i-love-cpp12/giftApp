@@ -8,3 +8,8 @@ export type OrderDataFormType =
     OrderTargetPersonDataFormType &
     OrderTargetPersonPersonalityDataFormType &
     OrderSummaryDataFormType;
+
+export type OrderDataFormTypeForAPI = Omit<OrderDataFormType, "budget" | "targetPersonAge"> & {
+    targetPersonAge: number,
+    budget: object,
+}

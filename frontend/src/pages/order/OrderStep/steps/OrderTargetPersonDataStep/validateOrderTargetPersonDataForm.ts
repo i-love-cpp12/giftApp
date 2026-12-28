@@ -31,9 +31,15 @@ const validateOrderTargetPersonDataForm: FormValidator<OrderTargetPersonDataForm
         errorList["relation"] = "Relacja musi mieć (3 - 120) znaków";
 
     //budget
-    if(!isValidBudget(JSON.parse(data.budget || '{"from": -1, "to": -1}')))
+    try
+    {
+        if(!isValidBudget(JSON.parse(data.budget || '{"from": -1, "to": -1}')))
+            errorList["budget"] = "Wybierz budżet";
+    }
+    catch
+    {
         errorList["budget"] = "Wybierz budżet";
-
+    }
 
     return errorList;
 }

@@ -1,6 +1,6 @@
 import OrderStep from "../../OrderStep";
 import type { OrderStepProps } from "../stepTypes";
-import DropDownList from "../../../../../components/inputField/dropDownList/DropDownList";
+import DropDownList, { type Option } from "../../../../../components/inputField/dropDownList/DropDownList";
 import FadeIn from "../../../../../components/fadeIn/FadeIn";
 
 import InputField from "../../../../../components/inputField/InputField";
@@ -13,6 +13,7 @@ import type { OrderDataFormType } from "../../../orderDataFormType";
 
 import "./orderTargetPersonDataStep.css";
 import createValidateSingleFieldFunction from "../../../../../utils/validateSingleFiled";
+import { occasions } from "../../../../../types/occasion";
 
 export default function OrderTargetPersonDataStep({
     prevStep,
@@ -117,26 +118,13 @@ export default function OrderTargetPersonDataStep({
                     <div className="default-width z-index-mid">
                         <DropDownList
                             onChange={() => {}}
-                            options={[
-                                {label: "Urodziny", value: "birthday"},
-                                {label: "Imieniny", value: "name_day"},
-                                {label: "Walentynki", value: "valentines_day"},
-                                {label: "Boże Narodzenie", value: "christmas"},
-                                {label: "Wielkanoc", value: "easter"},
-                                {label: "Dzień Matki", value: "mothers_day"},
-                                {label: "Dzień Ojca", value: "fathers_day"},
-                                {label: "Dzień Babci", value: "grandmothers_day"},
-                                {label: "Dzień Dziadka", value: "grandfathers_day"},
-                                {label: "Dzień Dziecka", value: "childrens_day"},
-                                {label: "Rocznica", value: "anniversary"},
-                                {label: "Ślub", value: "wedding"},
-                                {label: "Narodziny dziecka", value: "birth_of_child"},
-                                {label: "Awans lub sukces", value: "promotion_or_success"},
-                                {label: "Podziękowanie", value: "thank_you"},
-                                {label: "Przeprosiny", value: "apology"},
-                                {label: "Bez okazji", value: "just_because"},
-                                {label: "Inna okazja", value: "other"}
-                            ]}
+                            options={
+                                Object.entries(occasions).map(([key, value]): Option => {
+                                return {
+                                    label: value as string,
+                                    value: key as string
+                                } as Option;
+                            })}
                             label="Okazja"
                             inputId="occasion"
                             name="occasion"

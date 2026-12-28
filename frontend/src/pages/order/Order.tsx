@@ -11,13 +11,29 @@ import usePricePlan from "../../hooks/usePricePlan";
 import { Navigate } from "react-router-dom";
 import type { Budget } from "../../types/budget";
 import type { OrderDataFormType } from "./orderDataFormType";
+import orderFormDataAPIMap from "./orderFormDataAPIMap";
 
 export default function Order()
 {
     const [plan, setPlan] = usePricePlan();
     const [step, setStep] = useState<number>(1);
 
-    const [formData, setFormData] = useState<Partial<OrderDataFormType>>({});
+    const [formData, setFormData] = useState<OrderDataFormType>({
+        customerName: "",
+        customerEmail: "",
+        plan: "",
+        targetPersonAge: "",
+        targetPersonSex: "",
+        occasion: "",
+        relation: "",
+        budget: "",
+        targetPersonPassion: "",
+        targetPersonHobby: "",
+        targetPersonPersonality: "",
+        targetPersonLikes: "",
+        targetPersonDislikes: "",
+        additionalInformation: "",
+    });
 
     if(plan === "custom")
         return <Navigate to="/contact" />
@@ -46,7 +62,7 @@ export default function Order()
         />),
         (<OrderSummaryStep
             prevStep = {() => {setStep((prev) => prev - 1)}}
-            nextStep={() => {console.log("data send:", formData)}}
+            nextStep={() => {console.log("data send:", orderFormDataAPIMap(formData))}}
             data={formData}
             setData={() => {}}
         />),

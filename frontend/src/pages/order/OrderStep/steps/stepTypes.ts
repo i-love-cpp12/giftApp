@@ -6,6 +6,6 @@ export interface OrderStepProps
 {
     prevStep: ChangeStepFn,
     nextStep: ChangeStepFn,
-    data: Partial<OrderDataFormType>,
+    data: OrderDataFormType,
     setData: React.Dispatch<React.SetStateAction<OrderDataFormType>>,
 }

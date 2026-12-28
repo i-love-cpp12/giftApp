@@ -29,6 +29,7 @@ export default function OrderSummary({
     pricePlan
 }: OrderSummaryProps)
 {
+    const [customerFirstName, customerLastName] = customerName.trim().split(" ");
     return (
         <div className="order-summary tile">
             <h4>Podsumowanie zamówienia</h4>
@@ -37,7 +38,9 @@ export default function OrderSummary({
                     Klient:
                 </div>
                 <div className="item-value">
-                    {capilalizeFirstLetter(customerName.toLowerCase())} ({customerEmail.toLowerCase()})
+                    {capilalizeFirstLetter(customerFirstName.toLowerCase()) + " "}
+                    {capilalizeFirstLetter(customerLastName.toLowerCase()) + " "}
+                    ({customerEmail.toLowerCase()})
                 </div>
 
                 <div className="item-name">

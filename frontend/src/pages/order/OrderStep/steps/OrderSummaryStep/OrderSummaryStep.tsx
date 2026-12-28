@@ -26,13 +26,8 @@ interface OrderSummaryStepProps extends OrderStepProps
 export default function OrderSummaryStep({
     prevStep,
     nextStep,
-    customerName,
-    customerEmail,
-    occasion,
-    targetPersonAge,
-    targetPersonSex,
-    realtion,
-    budget,
+    data,
+    setData,
 }: OrderSummaryStepProps)
 {
     const [plan] = usePricePlan();
@@ -57,14 +52,15 @@ export default function OrderSummaryStep({
             <FadeIn>
                 <div className="default-width">
                     <OrderSummary
-                        customerName={customerName}
-                        customerEmail={customerEmail}
-                        occasion={occasion}
-                        targetPersonAge={targetPersonAge}
-                        targetPersonSex={targetPersonSex} 
-                        realtion={realtion}
-                        budget={budget}
-                        pricePlan={plan} />
+                        customerName={data.customerName}
+                        customerEmail={data.customerEmail}
+                        occasion={data.occasion}
+                        targetPersonAge={Number(data.targetPersonAge)}
+                        targetPersonSex={data.targetPersonSex as Sex} 
+                        realtion={data.relation}
+                        budget={JSON.parse(data.budget) as Budget}
+                        pricePlan={plan}
+                    />
                 </div>
             </FadeIn>
             <FadeIn>

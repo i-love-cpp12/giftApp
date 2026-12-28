@@ -55,7 +55,7 @@ export default function OrderSummary({
                     Osoba obdarowana:
                 </div>
                 <div className="item-value">
-                    {targetPersonAge} lat, {sexToHumanString(targetPersonSex)}, relacja: {realtion}
+                    {targetPersonAge} lat, {sexToHumanString(targetPersonSex)}, relacja: {capilalizeFirstLetter(realtion)}
                 </div>
 
                 <div className="item-name">

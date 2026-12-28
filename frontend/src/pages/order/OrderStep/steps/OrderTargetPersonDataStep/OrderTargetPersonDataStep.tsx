@@ -27,8 +27,6 @@ export default function OrderTargetPersonDataStep({
         e.preventDefault();
 
         const rawFormData = new FormData(e.target);
-        console.log(rawFormData.get("budget")?.toString());
-
 
         const data = {
             targetPersonAge: rawFormData.get("target-person-age")?.toString() ?? "",

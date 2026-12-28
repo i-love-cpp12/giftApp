@@ -17,16 +17,7 @@ export default function Order()
     const [plan, setPlan] = usePricePlan();
     const [step, setStep] = useState<number>(1);
 
-    const [formData, setFormData] = useState<OrderDataFormType>({
-        customerEmail: "",
-        customerName: "",
-        plan: plan,
-        targetPersonAge: "",
-        targetPersonSex: "",
-        occasion: "",
-        relation: "",
-        budget: ""
-    });
+    const [formData, setFormData] = useState<Partial<OrderDataFormType>>({});
 
     if(plan === "custom")
         return <Navigate to="/contact" />
@@ -55,16 +46,9 @@ export default function Order()
         />),
         (<OrderSummaryStep
             prevStep = {() => {setStep((prev) => prev - 1)}}
-            nextStep={() => {console.log("data send")}}
+            nextStep={() => {console.log("data send:", formData)}}
             data={formData}
             setData={() => {}}
-            customerName={formData.customerName}
-            customerEmail={formData.customerEmail}
-            occasion=""//{formData.occasion}
-            targetPersonAge={-1}//{formData.targetPersonAge}
-            targetPersonSex="men"//{formData.targetPersonSex}
-            realtion=""//{formData.realtion}
-            budget={{from: 0, to: 0} as Budget}//{formData.budget}
         />),
     ];
     console.log(formData);

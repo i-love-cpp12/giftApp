@@ -11,26 +11,54 @@ import usePricePlan from "../../../../../hooks/usePricePlan";
 
 import "./orderSummaryStep.css";
 import type { Sex } from "../../../../../types/sex";
-
-interface OrderSummaryStepProps extends OrderStepProps
-{
-    customerName: string,
-    customerEmail: Email,
-    occasion: string,
-    targetPersonAge: number,
-    targetPersonSex: Sex,
-    realtion: string,
-    budget: Budget,
-}
+import type { FormErrorList } from "../../../../../types/formData";
+import type { OrderSummaryDataFormType } from "./orderSummaryDataFormType";
+import { useState } from "react";
+import type { OrderDataFormType } from "../../../orderDataFormType";
+import createValidateSingleFieldFunction from "../../../../../utils/validateSingleFiled";
+import validateOrderSummaryDataForm from "./validateOrderSummaryDataForm";
 
 export default function OrderSummaryStep({
     prevStep,
     nextStep,
     data,
     setData,
-}: OrderSummaryStepProps)
+}: OrderStepProps)
 {
     const [plan] = usePricePlan();
+
+    const [errorList, setErrorList] = useState<FormErrorList<OrderSummaryDataFormType>>({});
+
+    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        const rawFormData = new FormData(e.target);
+
+        const data = {
+            additionalInformation: rawFormData.get("additional-info")?.toString() ?? "",
+        } as OrderSummaryDataFormType;
+
+        const errorListUpdated = validateOrderSummaryDataForm(data);
+
+        console.log("from data: ", data);
+        console.log("error list: ", errorListUpdated);
+
+        setErrorList(errorListUpdated);
+        
+        if(Object.keys(errorListUpdated).length > 0)
+            return;
+
+        setData(prev => ({...prev, ...data} as OrderDataFormType));
+        nextStep();
+    };
+
+    const validateSingleField = createValidateSingleFieldFunction<OrderSummaryDataFormType>(
+        {
+            additionalInformation: "",
+        } as OrderSummaryDataFormType,
+        validateOrderSummaryDataForm,
+        setErrorList
+    );
 
     return (
         <OrderStep
@@ -43,9 +71,20 @@ export default function OrderSummaryStep({
             formId="order-summary-data-form"
         >
             <FadeIn>
-                <form className="default-width" id="order-summary-data-form" noValidate={true}>
-                    <InputField label="Dodatkowe wskazówki" inputId="additional-info" required={false}>
-                        <textarea id="additional-info" placeholder="np. ma alergię na kurz, daje tej osobie co roku..., chcę osobę zaskoczyć..."></textarea>
+                <form className="default-width" id="order-summary-data-form" noValidate={true} onSubmit={handleSubmit}>
+                    <InputField
+                        label="Dodatkowe wskazówki"
+                        inputId="additional-info"
+                        required={false}
+                        errorMessage={errorList.additionalInformation ?? ""}
+                    >
+                        <textarea
+                            id="additional-info"
+                            name="additional-info"
+                            placeholder="np. ma alergię na kurz, daje tej osobie co roku..., chcę osobę zaskoczyć..."
+                            defaultValue={data.additionalInformation}
+                            onChange={(e) => {validateSingleField("additionalInformation", e.target.value)}}
+                        ></textarea>
                     </InputField>
                 </form>
             </FadeIn>

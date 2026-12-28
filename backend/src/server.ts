@@ -7,8 +7,9 @@ app.get("/test", (req, res) => {
 })
 
 app.post("/order", (req, res) => {
-    orders.push(req.body);
-    res.status(200).json({"status": "zapisano dane"});
+    const newOrder = {id: Date.now(), ...req.body}; 
+    orders.push(newOrder);
+    res.status(200).json({"status": "zapisano dane", "order": newOrder});
 })
 app.get("/order", (req, res) => {
     res.status(200).json({"orders": orders});

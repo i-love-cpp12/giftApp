@@ -7,11 +7,12 @@ import type { OrderTargetPersonDataFormType } from "./orderTargetPersonDataFormT
 const validateOrderTargetPersonDataForm: FormValidator<OrderTargetPersonDataFormType> = (data: OrderTargetPersonDataFormType) => {
     const errorList: FormErrorList<OrderTargetPersonDataFormType> = {};
 
-    const age = parseInt(data.targetPersonAge);
+    const rawAge = data.targetPersonAge.trim();
+    const age = Number(rawAge);
     //age
-    if(isNaN(age))
+    if(!/^\d+$/.test(rawAge))
         errorList["targetPersonAge"] = "Podaj wiek";
-    else if(!isFinite(age) || age < 0 || age > 120 || Math.floor(age) !== age)
+    else if(age < 0 || age > 120)
         errorList["targetPersonAge"] = "Podaj poprawnie wiek (0 - 120)";
 
     //sex
@@ -22,10 +23,11 @@ const validateOrderTargetPersonDataForm: FormValidator<OrderTargetPersonDataForm
     if(!data.occasion)
         errorList["occasion"] = "Wybierz okazje";
 
+    const relation = data.relation.trim();
     //relation
-    if(!data.relation)
+    if(!relation)
         errorList["relation"] = "Wpisz relacje";
-    else if(data.relation.length < 3 || data.relation.length > 100)
+    else if(relation.length < 3 || relation.length > 120)
         errorList["relation"] = "Relacja musi mieć (3 - 120) znaków";
 
     //budget

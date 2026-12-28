@@ -83,7 +83,7 @@ export default function OrderTargetPersonDataStep({
                                 label="Wiek osoby"
                                 inputId="target-person-age"
                                 required={true}
-                                errorMessage={errorList["targetPersonAge"] ?? ""}
+                                errorMessage={errorList.targetPersonAge ?? ""}
                             >
                                 <input
                                     id="target-person-age"
@@ -110,7 +110,7 @@ export default function OrderTargetPersonDataStep({
                                 name="target-person-sex"
                                 required={true}
                                 defaultOption={data.targetPersonSex || "Wybierz płeć..."}
-                                errorMessage={errorList["targetPersonSex"] ?? ""}
+                                errorMessage={errorList.targetPersonSex ?? ""}
                             />
                         </div>
                     </FadeIn>
@@ -144,7 +144,7 @@ export default function OrderTargetPersonDataStep({
                             name="occasion"
                             required={true}
                             defaultOption={data.occasion || "Wybierz okazje..."}
-                            errorMessage={errorList["occasion"] ?? ""}
+                            errorMessage={errorList.occasion ?? ""}
                         />
                     </div>
                 </FadeIn>
@@ -154,7 +154,7 @@ export default function OrderTargetPersonDataStep({
                             label="Relacja"
                             inputId="relation"
                             required={true}
-                            errorMessage={errorList["relation"] ?? ""}
+                            errorMessage={errorList.relation ?? ""}
                         >
                             <input
                                 id="relation"
@@ -188,7 +188,7 @@ export default function OrderTargetPersonDataStep({
                             name="budget"
                             required={true}
                             defaultOption={data.budget || "Wybierz budżet"}
-                            errorMessage={errorList["budget"] ?? ""}
+                            errorMessage={errorList.budget ?? ""}
                         />
                     </div>
                 </FadeIn>

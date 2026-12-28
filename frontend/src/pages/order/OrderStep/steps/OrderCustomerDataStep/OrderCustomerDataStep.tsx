@@ -81,15 +81,39 @@ export default function OrderCustomerDataStep({
             <form onSubmit={handleSubmit} id="order-customer-data-form" noValidate={true}>
                 <FadeIn>
                     <div className="default-width">
-                        <InputField label="Imie i nazwisko" inputId="name" required={true} errorMessage={errorList.customerName ?? ""}>
-                            <input id="name" name="customer-name" type="text" placeholder="Jan Kowalski" defaultValue={data.customerName} onChange={(e) => {validateSingleField("customerName", e.target.value)}}/>
+                        <InputField
+                            label="Imie i nazwisko"
+                            inputId="name"
+                            required={true}
+                            errorMessage={errorList.customerName ?? ""}
+                        >
+                            <input
+                                id="name"
+                                name="customer-name"
+                                type="text"
+                                placeholder="Jan Kowalski"
+                                defaultValue={data.customerName}
+                                onChange={(e) => {validateSingleField("customerName", e.target.value)}}
+                            />
                         </InputField>
                     </div>
                 </FadeIn>
                 <FadeIn>
                     <div className="default-width">
-                        <InputField label="Adres e-mail" inputId="email" required={true} errorMessage={errorList.customerEmail ?? ""}>
-                            <input id="email" name="customer-email" type="email" placeholder="jan@email.com" defaultValue={data.customerEmail} onChange={(e) => {validateSingleField("customerEmail", e.target.value)}}/>
+                        <InputField
+                            label="Adres e-mail"
+                            inputId="email"
+                            required={true}
+                            errorMessage={errorList.customerEmail ?? ""}
+                        >
+                            <input
+                                id="email"
+                                name="customer-email"
+                                type="email"
+                                placeholder="jan@email.com"
+                                defaultValue={data.customerEmail}
+                                onChange={(e) => {validateSingleField("customerEmail", e.target.value)}}
+                            />
                         </InputField>
                     </div>
                 </FadeIn>

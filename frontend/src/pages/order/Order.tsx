@@ -1,16 +1,16 @@
 import OrderNavbar from "../../components/navbar/orderNavbar/OrderNavbar";
 import Steps from "../../components/steps/Steps";
 import FadeIn from "../../components/fadeIn/FadeIn";
-import OrderCustomerDataStep from "./OrderStep/steps/orderCustomerDataStep/OrderCustomerDataStep";
+import OrderCustomerDataStep from "./OrderStep/steps/OrderCustomerDataStep/OrderCustomerDataStep";
 import { useState, type ReactElement } from "react";
 import "./order.css";
-import OrderTargetPersonDataStep from "./OrderStep/steps/orderTargetPersonDataStep/OrderTargetPersonDataStep";
-import OrderTargetPersonPersonoalityStep from "./OrderStep/steps/orderTargetPersonPersonoalityStep/OrderTargetPersonPersonoalityStep";
-import OrderSummaryStep from "./OrderStep/steps/orderSummaryStep/OrderSummaryStep";
+import OrderTargetPersonDataStep from "./OrderStep/steps/OrderTargetPersonDataStep/OrderTargetPersonDataStep";
+import OrderTargetPersonPersonoalityStep from "./OrderStep/steps/OrderTargetPersonPersonoalityStep/OrderTargetPersonPersonoalityStep";
+import OrderSummaryStep from "./OrderStep/steps/OrderSummaryStep/OrderSummaryStep";
 import usePricePlan from "../../hooks/usePricePlan";
 import { Navigate } from "react-router-dom";
 import type { Budget } from "../../types/budget";
-import type { OrderDataFormType } from "./orderDataFormType";
+import type { OrderDataFormType, OrderDataFormTypeForAPI } from "./orderDataFormType";
 import orderFormDataAPIMap from "./orderFormDataAPIMap";
 
 export default function Order()
@@ -34,6 +34,29 @@ export default function Order()
         targetPersonDislikes: "",
         additionalInformation: "",
     });
+
+    const sendData = async (data: OrderDataFormTypeForAPI) => {
+        try
+        {
+            const responce = await fetch("http://localhost:3000/order", {
+                method: "POST",
+                body: JSON.stringify(data),
+                headers: {"Content-Type": "application/json"}
+            });
+    
+            if(!responce.ok)
+            {
+                console.error("request failed");
+                return;
+            }
+            const responceData = await responce.json();
+            console.log(responceData);
+        }
+        catch
+        {
+            console.error("request failed");
+        }
+    };
 
     if(plan === "custom")
         return <Navigate to="/contact" />
@@ -62,9 +85,9 @@ export default function Order()
         />),
         (<OrderSummaryStep
             prevStep = {() => {setStep((prev) => prev - 1)}}
-            nextStep={() => {console.log("data send:", orderFormDataAPIMap(formData))}}
+            nextStep={() => {sendData(orderFormDataAPIMap(formData))}}
             data={formData}
-            setData={() => {}}
+            setData={setFormData}
         />),
     ];
     console.log(formData);
